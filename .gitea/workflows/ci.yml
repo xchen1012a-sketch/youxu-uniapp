@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: uniapp-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      CI: 'true'
+      BROWSER: none
+      HUSKY: '0'
+      SKIP_OPEN_DEVTOOLS: 'true'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4, packageManager from this repo
+        with:
+          run_install: false
+
+      - name: Install locked dependencies
+        run: |
+          set -euo pipefail
+          node -v
+          pnpm -v
+          pnpm install --frozen-lockfile
+
+      - name: Lint, typecheck, test and build H5 and WeChat
+        run: |
+          set -euo pipefail
+          bash scripts/check.sh
+          test -s dist/build/h5/index.html
+          test -s dist/build/mp-weixin/app.json
+
+      - name: Build App resources after other targets
+        run: |
+          set -euo pipefail
+          pnpm build:app
+          test -s dist/build/app/manifest.json
+
+      - name: Archive verified main build
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@c6a3b2bd78b3985e4b2f15397fec357f0fd808de # v3.2.2-node20 (Gitea artifact API)
+        with:
+          name: uniapp-${{ github.sha }}
+          path: |
+            dist/build/h5/
+            dist/build/mp-weixin/
+            dist/build/app/
+          if-no-files-found: error
+          retention-days: 7

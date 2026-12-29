@@ -12,7 +12,6 @@
   },
   "scripts": {
     "uvm": "npx @dcloudio/uvm@latest",
-    "uvm-rm": "node ./scripts/postupgrade.js",
     "bump-version": "node ./scripts/bump-version.js",
     "postuvm": "echo upgrade uni-app success!",
     "dev:app": "uni -p app",
@@ -120,7 +119,6 @@
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
     "@dcloudio/types": "^3.4.8",
-    "@dcloudio/uni-automator": "3.0.0-4070620250821001",
     "@dcloudio/uni-cli-shared": "3.0.0-4070620250821001",
     "@dcloudio/uni-stacktracey": "3.0.0-4070620250821001",
     "@dcloudio/uni-uts-v1": "3.0.0-4070620250821001",
@@ -159,7 +157,6 @@
     "postcss-scss": "^4.0.9",
     "rollup-plugin-visualizer": "^6.0.3",
     "sass": "1.100.0",
-    "std-env": "^3.9.0",
     "typescript": "~5.8.0",
     "unocss": "66.0.0",
     "unplugin-auto-import": "^20.0.0",

@@ -11,9 +11,9 @@
 
 ## 接口消费
 
-移动端与 `youxu-admin` 同属管理端，使用 `youxu-server` 的 `/admin-api`。以对应模块的 `controller.admin`、请求响应类型、权限和实际序列化配置为准。参考管理后台核对场景，不直接导入其代码，也不以界面推测服务端契约。
+移动端直接消费管理接口 `/admin-api`，不经过 Web 管理端。以对应模块的 `controller.admin`、请求响应类型、权限和实际序列化配置为准。如同时选用 Web，可对照共用场景；不导入其他仓代码，也不以页面推测契约。
 
-[API](../src/api)维护调用和类型，页面复用已有封装。请求、错误和令牌刷新先查[请求入口](../src/http/http.ts)、[拦截器](../src/http/interceptor.ts)及[令牌状态](../src/store/token.ts)。接口变化按[契约先行](principles.md#契约先行)处理，注明核对的服务端版本。
+[API](../src/api)维护调用和类型，页面复用已有封装。请求、错误和令牌刷新先查[请求入口](../src/http/http.ts)、[拦截器](../src/http/interceptor.ts)及[令牌状态](../src/store/token.ts)。接口变化按[契约先行](principles.md#契约先行)处理，注明核对的服务端或契约版本；本仓检查不启动或拉取其他仓库。
 
 ## 会话与请求
 
