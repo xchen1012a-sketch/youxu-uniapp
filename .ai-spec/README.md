@@ -12,7 +12,9 @@
 
 | 触发条件 | 阅读文件 |
 | --- | --- |
-| 首次接手、安装、启动或接口联调 | [本地运行](../README.md#本地运行) · [联调验收](../README.md#联调验收) |
+| 从模板创建项目、决定采用哪些端 | [组合边界](principles.md#组合边界) · [初始化步骤](../README.md#新项目初始化ai) |
+| 修改工作流、检查脚本或构建产物 | [自动检查与交付](verification.md#自动检查与交付) · [交付边界](git.md) |
+| 首次接手、安装、启动或接口联调 | [快速启动](../README.md#快速启动) · [联调验收](../README.md#联调验收) |
 | 主包、分包、页面、菜单或底部导航 | [代码归属](architecture.md#代码归属) · [编码规范](coding.md) |
 | Vue、TypeScript、组件、布局、异步交互或平台适配 | [编码规范](coding.md) · [布局复用指南](../src/components/youxu-ui/README.md) |
 | 账号、租户、续期、上传下载或扫码 | [会话与请求](architecture.md#会话与请求) · [安全规范](security.md) |
