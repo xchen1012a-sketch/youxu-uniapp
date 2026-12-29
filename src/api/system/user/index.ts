@@ -1,0 +1,118 @@
+import type { PageParam, PageResult } from '@/http/types'
+import { http } from '@/http/http'
+
+/** 用户分页 Request VO */
+export interface UserPageReqVO extends PageParam {
+  username?: string // 用户账号，模糊匹配
+  keyword?: string // 用户昵称或账号
+  nickname?: string // 用户昵称，模糊匹配
+  mobile?: string // 手机号码，模糊匹配
+  status?: number // 展示状态，参见 CommonStatusEnum 枚举
+  createTime?: string[] // 创建时间
+  deptId?: number // 部门编号，同时筛选子部门
+  roleId?: number // 角色编号
+}
+
+/** 用户创建/修改 Request VO */
+export interface UserSaveReqVO {
+  id?: number // 用户编号
+  username: string // 用户账号
+  nickname: string // 用户昵称
+  remark?: string // 备注
+  deptId?: number // 部门编号
+  postIds?: number[] // 岗位编号数组
+  email?: string // 用户邮箱
+  mobile?: string // 手机号码
+  sex?: number // 用户性别，参见 SexEnum 枚举
+  avatar?: string // 用户头像
+  password?: string // 密码，仅创建时需要
+}
+
+/** 用户信息 Response VO */
+export interface UserRespVO {
+  id: number // 用户编号
+  username: string // 用户账号
+  nickname: string // 用户昵称
+  remark?: string // 备注
+  deptId?: number // 部门编号
+  deptName?: string // 部门名称
+  postIds?: number[] // 岗位编号数组
+  email?: string // 用户邮箱
+  mobile?: string // 手机号码
+  sex?: number // 用户性别，参见 SexEnum 枚举
+  avatar?: string // 用户头像
+  status: number // 状态，参见 CommonStatusEnum 枚举
+  loginIp: string // 最后登录 IP
+  loginDate: Date // 最后登录时间
+  createTime: Date // 创建时间
+}
+
+/** 用户精简信息 Response VO */
+export interface UserSimpleRespVO {
+  postNames?: string[] // 通讯录岗位，兼容旧版接口
+  id: number // 用户编号
+  nickname: string // 用户昵称
+  avatar?: string // 头像
+  sex?: number // 用户性别，参见 SexEnum 枚举
+  deptId?: number // 部门编号
+  deptName?: string // 部门名称
+}
+
+/** 用户更新密码 Request VO */
+export interface UserUpdatePasswordReqVO {
+  id: number // 用户编号
+  password: string // 密码
+}
+
+/** 用户更新状态 Request VO */
+export interface UserUpdateStatusReqVO {
+  id: number // 用户编号
+  status: number // 状态，参见 CommonStatusEnum 枚举
+}
+
+/** 查询用户分页 */
+export function getUserPage(params: UserPageReqVO) {
+  return http.get<PageResult<UserRespVO>>('/system/user/page', params)
+}
+
+/** 查询用户 */
+export function getUser(id: number) {
+  return http.get<UserRespVO | null>(`/system/user/get?id=${id}`)
+}
+
+/** 新增用户 */
+export function createUser(data: UserSaveReqVO) {
+  return http.post<number>('/system/user/create', data)
+}
+
+/** 更新用户 */
+export function updateUser(data: UserSaveReqVO) {
+  return http.put<boolean>('/system/user/update', data)
+}
+
+/** 删除用户 */
+export function deleteUser(id: number) {
+  return http.delete<boolean>(`/system/user/delete?id=${id}`)
+}
+
+/** 重置用户密码 */
+export function resetUserPassword(id: number, password: string) {
+  const data: UserUpdatePasswordReqVO = { id, password }
+  return http.put<boolean>('/system/user/update-password', data)
+}
+
+/** 更新用户状态 */
+export function updateUserStatus(id: number, status: number) {
+  const data: UserUpdateStatusReqVO = { id, status }
+  return http.put<boolean>('/system/user/update-status', data)
+}
+
+/** 查询用户精简列表 */
+export function getSimpleUserList() {
+  return http.get<UserSimpleRespVO[]>('/system/user/simple-list')
+}
+
+/** 查询用户精简信息 */
+export function getSimpleUser(id: number | string) {
+  return http.get<UserSimpleRespVO | null>(`/system/user/get-simple?id=${id}`)
+}

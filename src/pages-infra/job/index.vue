@@ -1,0 +1,69 @@
+<!-- 定时任务管理页 -->
+<script lang="ts" setup>
+import { computed, onMounted, ref } from 'vue'
+
+import { navigateBackPlus } from '@/utils'
+import { parseId } from '@/utils/id'
+
+import JobList from './modules/job-list.vue'
+import LogList from './modules/log-list.vue'
+
+const props = defineProps<{
+  tab?: string
+  jobId?: string
+}>()
+
+definePage({
+  style: {
+    navigationBarTitleText: '定时任务 - 有序工作台',
+    navigationStyle: 'custom',
+  },
+})
+
+const tabTypes: string[] = ['job', 'log'] // 标签页顺序
+const tabIndex = ref(0)
+const tabType = computed<string>(() => tabTypes[tabIndex.value])
+const selectedJobId = ref<number>()
+
+/** 返回上一页 */
+function handleBack() {
+  navigateBackPlus()
+}
+
+/** 切换标签页 */
+function handleTabChange({ index }: { index: number }) {
+  tabIndex.value = index
+}
+
+/** 查看调度日志 */
+function handleViewLog(jobId: number) {
+  selectedJobId.value = jobId
+  tabIndex.value = 1 // 切换到调度日志 tab
+}
+
+/** 初始化 */
+onMounted(() => {
+  // 支持通过 URL 参数切换到日志 tab
+  if (props.tab === 'log') {
+    tabIndex.value = 1
+    if (props.jobId) {
+      selectedJobId.value = parseId(props.jobId)
+    }
+  }
+})
+</script>
+
+<template>
+  <yx-list-page title="定时任务" paging @back="handleBack">
+    <!-- 标签页 -->
+    <view class="yx-surface">
+      <wd-tabs v-model="tabIndex" shrink @change="handleTabChange">
+        <wd-tab title="定时任务" />
+        <wd-tab title="调度日志" />
+      </wd-tabs>
+    </view>
+    <!-- 列表 -->
+    <JobList v-if="tabType === 'job'" class="min-h-0 flex-1" @view-log="handleViewLog" />
+    <LogList v-if="tabType === 'log'" :job-id="selectedJobId" class="min-h-0 flex-1" />
+  </yx-list-page>
+</template>

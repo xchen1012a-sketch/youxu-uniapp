@@ -1,0 +1,44 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+env/.env*.local
+.DS_Store
+dist
+/output/
+tmp/
+.playwright-cli/
+*.local
+private.key
+private.*.key
+
+# Editor directories and files
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.hbuilderx
+
+.stylelintcache
+.eslintcache
+
+src/types/*
+# 保留自动导入类型，避免部分电脑生成的声明不完整导致类型提示报错
+!src/types/auto-import.d.ts
+# 保留本地组件精确类型，确保干净环境的 type-check 覆盖一致
+!src/types/local-components.d.ts
+# 冷启动时底部导航需要路由插件生成的页面路径联合类型
+!src/types/uni-pages.d.ts
+# 保留 bundle-optimizer 类型，避免 type-check 依赖先运行 Vite
+!src/types/async-component.d.ts
+!src/types/async-import.d.ts
+src/manifest.json
+src/pages.json
